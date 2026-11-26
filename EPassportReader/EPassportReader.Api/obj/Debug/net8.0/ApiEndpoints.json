@@ -1,0 +1,281 @@
+[
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetDateOfBirth",
+    "RelativePath": "api/passport/dateofbirth",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetDocumentNumber",
+    "RelativePath": "api/passport/documentnumber",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetDocumentType",
+    "RelativePath": "api/passport/documenttype",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetFirstName",
+    "RelativePath": "api/passport/firstname",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetIssuer",
+    "RelativePath": "api/passport/issuer",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetNationality",
+    "RelativePath": "api/passport/nationality",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetPhoto",
+    "RelativePath": "api/passport/photo",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "Read",
+    "RelativePath": "api/passport/read",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.PassportReadResponseDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "ReadManual",
+    "RelativePath": "api/passport/read-manual",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "MRZ1",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "MRZ2",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.PassportReadResponseDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetSex",
+    "RelativePath": "api/passport/sex",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetSurname",
+    "RelativePath": "api/passport/surname",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.PassportController",
+    "Method": "GetValidUntil",
+    "RelativePath": "api/passport/validuntil",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.MrzFieldValueDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.ReaderController",
+    "Method": "GetDevices",
+    "RelativePath": "api/reader/devices",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.ReaderSettingsDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.ReaderController",
+    "Method": "UpdateSettings",
+    "RelativePath": "api/reader/settings",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "EPassportReader.Application.DTOs.UpdateReaderSettingsRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.ReaderSettingsDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EPassportReader.Api.Controllers.ReaderController",
+    "Method": "GetStatus",
+    "RelativePath": "api/reader/status",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "EPassportReader.Application.DTOs.ApiResponse\u00601[[EPassportReader.Application.DTOs.ReaderStatusDto, EPassportReader.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

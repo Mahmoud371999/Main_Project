@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPassportReader.Api", "EPassportReader.Api\EPassportReader.Api.csproj", "{27449B06-5CDB-49C8-BF1D-68567DC87616}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPassportReader.Application", "EPassportReader.Application\EPassportReader.Application.csproj", "{CFB190C1-7822-42F0-A7BC-3AA5D21562B4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPassportReader.Domain", "EPassportReader.Domain\EPassportReader.Domain.csproj", "{0DB6CFD0-7ED0-4122-8621-58C8C8CA5D69}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPassportReader.Infrastructure", "EPassportReader.Infrastructure\EPassportReader.Infrastructure.csproj", "{0BDDCF7C-9BC9-45B4-8CD0-E6C09A46AE4E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPassportReader.UnitTests", "EPassportReader.UnitTests\EPassportReader.UnitTests.csproj", "{DC40BD47-C585-4FD9-97A4-6C5DFCF3E16D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27449B06-5CDB-49C8-BF1D-68567DC87616}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27449B06-5CDB-49C8-BF1D-68567DC87616}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27449B06-5CDB-49C8-BF1D-68567DC87616}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27449B06-5CDB-49C8-BF1D-68567DC87616}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CFB190C1-7822-42F0-A7BC-3AA5D21562B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFB190C1-7822-42F0-A7BC-3AA5D21562B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFB190C1-7822-42F0-A7BC-3AA5D21562B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFB190C1-7822-42F0-A7BC-3AA5D21562B4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DB6CFD0-7ED0-4122-8621-58C8C8CA5D69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DB6CFD0-7ED0-4122-8621-58C8C8CA5D69}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DB6CFD0-7ED0-4122-8621-58C8C8CA5D69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DB6CFD0-7ED0-4122-8621-58C8C8CA5D69}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BDDCF7C-9BC9-45B4-8CD0-E6C09A46AE4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BDDCF7C-9BC9-45B4-8CD0-E6C09A46AE4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BDDCF7C-9BC9-45B4-8CD0-E6C09A46AE4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BDDCF7C-9BC9-45B4-8CD0-E6C09A46AE4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC40BD47-C585-4FD9-97A4-6C5DFCF3E16D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC40BD47-C585-4FD9-97A4-6C5DFCF3E16D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC40BD47-C585-4FD9-97A4-6C5DFCF3E16D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC40BD47-C585-4FD9-97A4-6C5DFCF3E16D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

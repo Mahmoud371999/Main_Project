@@ -1,0 +1,134 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|f:\\tahaluf\\airport_app\\code\\web_app\\epassportreader\\epassportreader.api\\controllers\\passportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|solutionrelative:epassportreader.api\\controllers\\passportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDCF7C-9BC9-45B4-8CD0-E6C09A46AE4E}|EPassportReader.Infrastructure\\EPassportReader.Infrastructure.csproj|f:\\tahaluf\\airport_app\\code\\web_app\\epassportreader\\epassportreader.infrastructure\\mrz\\serialportmrzreader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BDDCF7C-9BC9-45B4-8CD0-E6C09A46AE4E}|EPassportReader.Infrastructure\\EPassportReader.Infrastructure.csproj|solutionrelative:epassportreader.infrastructure\\mrz\\serialportmrzreader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CFB190C1-7822-42F0-A7BC-3AA5D21562B4}|EPassportReader.Application\\EPassportReader.Application.csproj|f:\\tahaluf\\airport_app\\code\\web_app\\epassportreader\\epassportreader.application\\interfaces\\ipassportreadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CFB190C1-7822-42F0-A7BC-3AA5D21562B4}|EPassportReader.Application\\EPassportReader.Application.csproj|solutionrelative:epassportreader.application\\interfaces\\ipassportreadservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|f:\\tahaluf\\airport_app\\code\\web_app\\epassportreader\\epassportreader.api\\controllers\\readercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|solutionrelative:epassportreader.api\\controllers\\readercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|f:\\tahaluf\\airport_app\\code\\web_app\\epassportreader\\epassportreader.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|solutionrelative:epassportreader.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|f:\\tahaluf\\airport_app\\code\\web_app\\epassportreader\\epassportreader.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{27449B06-5CDB-49C8-BF1D-68567DC87616}|EPassportReader.Api\\EPassportReader.Api.csproj|solutionrelative:epassportreader.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB6CFD0-7ED0-4122-8621-58C8C8CA5D69}|EPassportReader.Domain\\EPassportReader.Domain.csproj|f:\\tahaluf\\airport_app\\code\\web_app\\epassportreader\\epassportreader.domain\\passport\\passportreadresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB6CFD0-7ED0-4122-8621-58C8C8CA5D69}|EPassportReader.Domain\\EPassportReader.Domain.csproj|solutionrelative:epassportreader.domain\\passport\\passportreadresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PassportReadResult.cs",
+              "DocumentMoniker": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Domain\\Passport\\PassportReadResult.cs",
+              "RelativeDocumentMoniker": "EPassportReader.Domain\\Passport\\PassportReadResult.cs",
+              "ToolTip": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Domain\\Passport\\PassportReadResult.cs",
+              "RelativeToolTip": "EPassportReader.Domain\\Passport\\PassportReadResult.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAmwAsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T07:12:03.611Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SerialPortMrzReader.cs",
+              "DocumentMoniker": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Infrastructure\\Mrz\\SerialPortMrzReader.cs",
+              "RelativeDocumentMoniker": "EPassportReader.Infrastructure\\Mrz\\SerialPortMrzReader.cs",
+              "ToolTip": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Infrastructure\\Mrz\\SerialPortMrzReader.cs",
+              "RelativeToolTip": "EPassportReader.Infrastructure\\Mrz\\SerialPortMrzReader.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAEwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T10:01:43.119Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\Program.cs",
+              "RelativeDocumentMoniker": "EPassportReader.Api\\Program.cs",
+              "ToolTip": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\Program.cs",
+              "RelativeToolTip": "EPassportReader.Api\\Program.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAACwAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T09:55:59.778Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ReaderController.cs",
+              "DocumentMoniker": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\Controllers\\ReaderController.cs",
+              "RelativeDocumentMoniker": "EPassportReader.Api\\Controllers\\ReaderController.cs",
+              "ToolTip": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\Controllers\\ReaderController.cs",
+              "RelativeToolTip": "EPassportReader.Api\\Controllers\\ReaderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T09:48:58.695Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "EPassportReader.Api\\appsettings.json",
+              "ToolTip": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\appsettings.json",
+              "RelativeToolTip": "EPassportReader.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-23T07:13:00.472Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IPassportReadService.cs",
+              "DocumentMoniker": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Application\\Interfaces\\IPassportReadService.cs",
+              "RelativeDocumentMoniker": "EPassportReader.Application\\Interfaces\\IPassportReadService.cs",
+              "ToolTip": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Application\\Interfaces\\IPassportReadService.cs",
+              "RelativeToolTip": "EPassportReader.Application\\Interfaces\\IPassportReadService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T07:10:53.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PassportController.cs",
+              "DocumentMoniker": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\Controllers\\PassportController.cs",
+              "RelativeDocumentMoniker": "EPassportReader.Api\\Controllers\\PassportController.cs",
+              "ToolTip": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Api\\Controllers\\PassportController.cs",
+              "RelativeToolTip": "EPassportReader.Api\\Controllers\\PassportController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABsAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T07:10:12.501Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

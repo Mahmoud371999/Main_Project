@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "EPassportReader.Domain/1.0.0": {
+        "runtime": {
+          "EPassportReader.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "EPassportReader.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

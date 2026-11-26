@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "dgSpecHash": "eFMu0JMzsTY=",
+  "success": true,
+  "projectFilePath": "F:\\Tahaluf\\AirPort_app\\Code\\Web_APP\\EPassportReader\\EPassportReader.Infrastructure\\EPassportReader.Infrastructure.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.11\\microsoft.extensions.dependencyinjection.abstractions.10.0.11.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.11\\microsoft.extensions.logging.abstractions.10.0.11.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\microsoft.extensions.options\\10.0.11\\microsoft.extensions.options.10.0.11.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.11\\microsoft.extensions.primitives.10.0.11.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\pcsc\\7.0.1\\pcsc.7.0.1.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.android-arm.runtime.native.system.io.ports\\10.0.2\\runtime.android-arm.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.android-arm64.runtime.native.system.io.ports\\10.0.2\\runtime.android-arm64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.android-x64.runtime.native.system.io.ports\\10.0.2\\runtime.android-x64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.android-x86.runtime.native.system.io.ports\\10.0.2\\runtime.android-x86.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-arm.runtime.native.system.io.ports\\10.0.2\\runtime.linux-arm.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-arm64.runtime.native.system.io.ports\\10.0.2\\runtime.linux-arm64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-bionic-arm64.runtime.native.system.io.ports\\10.0.2\\runtime.linux-bionic-arm64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-bionic-x64.runtime.native.system.io.ports\\10.0.2\\runtime.linux-bionic-x64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-musl-arm.runtime.native.system.io.ports\\10.0.2\\runtime.linux-musl-arm.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-musl-arm64.runtime.native.system.io.ports\\10.0.2\\runtime.linux-musl-arm64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-musl-x64.runtime.native.system.io.ports\\10.0.2\\runtime.linux-musl-x64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.linux-x64.runtime.native.system.io.ports\\10.0.2\\runtime.linux-x64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.maccatalyst-arm64.runtime.native.system.io.ports\\10.0.2\\runtime.maccatalyst-arm64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.maccatalyst-x64.runtime.native.system.io.ports\\10.0.2\\runtime.maccatalyst-x64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.native.system.io.ports\\10.0.2\\runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.osx-arm64.runtime.native.system.io.ports\\10.0.2\\runtime.osx-arm64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\runtime.osx-x64.runtime.native.system.io.ports\\10.0.2\\runtime.osx-x64.runtime.native.system.io.ports.10.0.2.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\system.diagnostics.diagnosticsource\\10.0.11\\system.diagnostics.diagnosticsource.10.0.11.nupkg.sha512",
+    "C:\\Users\\ELAZAZY\\.nuget\\packages\\system.io.ports\\10.0.2\\system.io.ports.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}

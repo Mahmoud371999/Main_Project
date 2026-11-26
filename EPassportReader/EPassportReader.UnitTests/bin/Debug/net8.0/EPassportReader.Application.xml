@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EPassportReader.Application</name>
+    </assembly>
+    <members>
+        <member name="T:EPassportReader.Application.DTOs.ApiResponse`1">
+            <summary>Envelope wrapping every API response so success and error shapes are consistent across endpoints.</summary>
+        </member>
+        <member name="P:EPassportReader.Application.DTOs.ApiResponse`1.Success">
+            <summary>True if the request succeeded; false if <see cref="P:EPassportReader.Application.DTOs.ApiResponse`1.Error"/> is populated.</summary>
+        </member>
+        <member name="T:EPassportReader.Application.DTOs.ApiErrorDto">
+            <summary>A stable, API-facing error code plus a human-readable message. See <see cref="N:EPassportReader.Domain.Exceptions"/> for the codes this can carry.</summary>
+        </member>
+        <member name="T:EPassportReader.Application.DTOs.PassportReadResponseDto">
+            <summary>The MVP's public read result: raw MRZ lines plus DG1/DG2, and nothing from the internal Chip Authentication/EF.SOD steps.</summary>
+        </member>
+        <member name="T:EPassportReader.Application.DTOs.ReaderStatusDto">
+            <summary>The current PC/SC reader connection state, as reported by <see cref="T:EPassportReader.Application.Interfaces.IReaderStatusService"/>.</summary>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.IContactlessCardConnection">
+            <summary>
+            Abstracts the PC/SC contactless connection to a single chip so the
+            smart-card session logic does not depend on the PCSC package directly.
+            </summary>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.ILastPassportReadCache">
+            <summary>
+            Holds the single most recent successful passport read, in memory only,
+            so a separate follow-up request (e.g. to fetch just the photo) can
+            retrieve it without re-reading the chip. Not persisted - cleared by the
+            next successful read or an app restart. Deliberately a single slot, not
+            a keyed store: this system processes one passport read at a time
+            (enforced by IReaderOperationGate), so there is never more than one
+            "current" result to serve.
+            </summary>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.IMrzReader">
+            <summary>Abstracts the MRZ/OCR scan device so the read pipeline does not depend on a specific serial port implementation.</summary>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.IPassportReadService">
+            <summary>
+            Orchestrates the current MVP flow (MRZ scan -> PACE/BAC -> required
+            internal smart-card session setup -> DG1 -> DG2) behind a single entry
+            point for the API layer.
+            </summary>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.IReaderOperationGate">
+            <summary>
+            Tracks whether a passport read is currently in progress, across
+            concurrent HTTP requests. Must be registered as a singleton - a
+            per-request instance would provide no concurrency protection at all,
+            since every request otherwise gets its own scoped service instances.
+            </summary>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.IReaderStatusService">
+            <summary>Reports the current PC/SC reader connection state, independent of any in-progress read.</summary>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.ISmartCardSession">
+            <summary>
+            One passport-read's worth of smart-card interaction, scoped to a single
+            instance instead of shared static state. Deliberately keeps "session
+            setup" (PACE/BAC plus whatever additional internal steps the current
+            chip requires) separate from "data-group reading" so future phases
+            (DG14 processing, Passive Authentication, Terminal Authentication) can be
+            added as new methods/implementations without changing this contract or
+            the callers that only care about DG1/DG2.
+            </summary>
+        </member>
+        <member name="M:EPassportReader.Application.Interfaces.ISmartCardSession.EstablishSecureSessionAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Establishes PACE/BAC and any additional internal session setup the
+            current chip requires, up to the point where DG1/DG2 can be read.
+            </summary>
+            <param name="kPiHex">The Kπ value derived from the MRZ (OCR) scan.</param>
+            <param name="cancellationToken">Cancellation token for the operation.</param>
+        </member>
+        <member name="T:EPassportReader.Application.Interfaces.ISmartCardSessionFactory">
+            <summary>
+            Creates a new <see cref="T:EPassportReader.Application.Interfaces.ISmartCardSession"/> per read, so each passport
+            read gets its own connection and key state instead of sharing an instance
+            across requests.
+            </summary>
+        </member>
+        <member name="T:EPassportReader.Application.Services.PassportReadService">
+            <summary>
+            Runs the current MVP flow end to end: MRZ scan -> smart-card session
+            setup (PACE/BAC plus whatever internal steps the chip requires) -> DG1 ->
+            DG2. Guarded by <see cref="T:EPassportReader.Application.Interfaces.IReaderOperationGate"/> so only one read runs
+            at a time, and caches the result in <see cref="T:EPassportReader.Application.Interfaces.ILastPassportReadCache"/>
+            so follow-up requests (photo, MRZ fields) can be served without
+            re-reading the chip.
+            </summary>
+        </member>
+        <member name="T:EPassportReader.Application.Services.ReaderOperationGate">
+            <summary>
+            In-memory, thread-safe implementation backed by a binary semaphore. No
+            external dependencies (no PC/SC, no serial port), which is why this lives
+            in Application rather than Infrastructure.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,314 @@
+<div class="bg" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="grid"></span>
+</div>
+
+<main class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
+          <circle cx="12" cy="10" r="3.2" />
+          <path d="M8.5 16.5h7" />
+        </svg>
+      </span>
+      <div>
+        <h1>EPassport Reader</h1>
+        <p class="tagline">Contactless travel-document reader</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="status" [attr.data-state]="state()">
+        <span class="dot"></span>{{ stateLabel() }}
+      </span>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="toggleSettings()"
+        [attr.aria-expanded]="settingsOpen()"
+        [class.active]="settingsOpen()"
+        aria-label="Reader settings"
+        title="Reader settings"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+          <circle cx="15" cy="7" r="2" />
+          <circle cx="9" cy="17" r="2" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero card" [class.scanning]="loading() && source() === 'chip'">
+    <div class="scanner" aria-hidden="true">
+      <span class="ring ring-1"></span>
+      <span class="ring ring-2"></span>
+      <div class="doc">
+        <span class="doc-photo"></span>
+        <span class="doc-line l1"></span>
+        <span class="doc-line l2"></span>
+        <span class="doc-line l3"></span>
+        <span class="doc-mrz"></span>
+        <span class="beam"></span>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      @if (loading() && source() === 'chip') {
+        <h2>Reading passport…</h2>
+        <p>Keep the passport on the reader. This can take up to a minute.</p>
+      } @else if (passport()) {
+        <h2>Passport read</h2>
+        <p>The details are below. Place another passport on the reader to read it.</p>
+      } @else {
+        <h2>Ready to read</h2>
+        <p>Place the passport on the reader, then press <strong>Read passport</strong>.</p>
+      }
+
+      <div class="hero-actions">
+        <button type="button" class="read-btn" (click)="read()" [disabled]="loading()">
+          @if (loading() && source() === 'chip') {
+            <span class="spinner"></span> Reading…
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8.5a6.5 6.5 0 0 1 0 7" />
+              <path d="M10 6a10 10 0 0 1 0 12" />
+              <path d="M14 3.5a13.5 13.5 0 0 1 0 17" />
+            </svg>
+            Read passport
+          }
+        </button>
+
+        <button type="button" class="ghost-btn" (click)="toggleManual()" [attr.aria-expanded]="manualOpen()">
+          {{ manualOpen() ? 'Hide manual entry' : 'Enter MRZ manually' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  @if (settingsOpen()) {
+    <section class="card settings">
+      <div class="settings-head">
+        <div>
+          <h2 class="section-title">Reader settings</h2>
+          <p class="muted">Choose which devices this computer uses. The choice is saved and kept after restarts.</p>
+        </div>
+        <button type="button" class="ghost-btn small" (click)="loadSettings()" [disabled]="settingsBusy()">Refresh devices</button>
+      </div>
+
+      @if (settings(); as s) {
+        <div class="settings-grid">
+          <div class="select-field">
+            <label for="com-port">MRZ scanner (COM port)</label>
+            <select id="com-port" class="select" (change)="onComChange($event)" [disabled]="settingsBusy() || loading()">
+              <option value="" [selected]="!pendingCom()">{{ comDefaultLabel() }}</option>
+              @for (p of comOptions(); track p.name) {
+                <option [value]="p.name" [selected]="p.name.toLowerCase() === pendingCom().toLowerCase()">
+                  {{ p.name }}{{ p.missing ? ' (not detected)' : '' }}
+                </option>
+              }
+            </select>
+            @if (!s.comPorts.length) {
+              <span class="field-note">No COM ports detected on this computer.</span>
+            }
+          </div>
+
+          <div class="select-field">
+            <label for="card-reader">Contactless reader (PC/SC)</label>
+            <select id="card-reader" class="select" (change)="onReaderChange($event)" [disabled]="settingsBusy() || loading()">
+              <option value="" [selected]="!pendingReader()">{{ readerDefaultLabel() }}</option>
+              @for (r of readerOptions(); track r.name) {
+                <option [value]="r.name" [selected]="r.name.toLowerCase() === pendingReader().toLowerCase()">
+                  {{ r.name }}{{ r.missing ? ' (not detected)' : '' }}
+                </option>
+              }
+            </select>
+            @if (!s.smartCardReaders.length) {
+              <span class="field-note">No smart-card readers detected. Check the driver and the cable.</span>
+            }
+          </div>
+        </div>
+
+        <div class="settings-foot">
+          <p class="in-use">
+            In use: <strong>{{ inUseCom() }}</strong> · <strong>{{ inUseReader() }}</strong>
+          </p>
+          <div class="settings-actions">
+            @if (settingsSaved()) {
+              <span class="saved">Saved</span>
+            }
+            <button type="button" class="read-btn small" (click)="saveSettings()" [disabled]="settingsBusy() || loading() || !settingsDirty()">
+              {{ settingsBusy() ? 'Working…' : 'Save selection' }}
+            </button>
+          </div>
+        </div>
+      } @else if (!settingsError()) {
+        <p class="muted settings-loading">Looking for devices…</p>
+      }
+
+      @if (settingsError(); as message) {
+        <p class="settings-error" role="alert">{{ message }}</p>
+      }
+    </section>
+  }
+
+  @if (manualOpen()) {
+    <section class="card manual">
+      <h2 class="section-title">Manual MRZ entry</h2>
+      <p class="muted">Type the two MRZ lines exactly as printed on the passport — 44 characters each, using <code>&lt;</code> for fillers.</p>
+
+      <div class="mrz-field">
+        <label for="mrz1">Line 1 <span class="count" [class.ok]="line1Valid()">{{ mrz1().length }}/44</span></label>
+        <input
+          id="mrz1"
+          class="mrz-input"
+          [class.ok]="line1Valid()"
+          type="text"
+          maxlength="44"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="P&lt;UTOERIKSSON&lt;&lt;ANNA&lt;MARIA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;"
+          [value]="mrz1()"
+          (input)="onMrzInput(1, $event)"
+        />
+      </div>
+
+      <div class="mrz-field">
+        <label for="mrz2">Line 2 <span class="count" [class.ok]="line2Valid()">{{ mrz2().length }}/44</span></label>
+        <input
+          id="mrz2"
+          class="mrz-input"
+          [class.ok]="line2Valid()"
+          type="text"
+          maxlength="44"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="L898902C36UTO7408122F1204159ZE184226B&lt;&lt;&lt;&lt;&lt;10"
+          [value]="mrz2()"
+          (input)="onMrzInput(2, $event)"
+        />
+      </div>
+
+      <div class="manual-actions">
+        <button type="button" class="read-btn" (click)="readManual()" [disabled]="loading() || !manualValid()">
+          {{ loading() && source() === 'manual' ? 'Submitting…' : 'Proceed' }}
+        </button>
+        @if (!manualValid() && (mrz1() || mrz2())) {
+          <span class="muted">Each line must be exactly 44 characters: A–Z, 0–9 and &lt; only.</span>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorText(); as text) {
+    <section class="card error" role="alert">
+      <span class="error-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7.5v5.5" />
+          <path d="M12 16.5h.01" />
+        </svg>
+      </span>
+      <div>
+        <strong class="error-code">{{ error()!.code }}</strong>
+        <p>{{ text }}</p>
+      </div>
+    </section>
+  }
+
+  @if (passport(); as p) {
+    <section class="result">
+      <article class="idcard card">
+        <div class="idcard-photo">
+          <div class="photo-frame">
+            @if (photoUrl(); as url) {
+              <img class="photo" [src]="url" alt="Passport holder" />
+            } @else {
+              <div class="photo-empty">
+                <img class="photo" src="demo-photo.jpg" alt="No photo available" />
+                <div class="photo-note">
+                  <p>{{ photoMessage() ?? 'Loading photo…' }}</p>
+                  @if (photoDownloadUrl(); as dl) {
+                    <a class="download" [href]="dl" download="passport-photo.jp2">Download photo</a>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+          <span class="badge" [class.manual]="source() === 'manual'">
+            {{ source() === 'chip' ? 'Read from chip' : 'Manual entry' }}
+          </span>
+        </div>
+
+        <div class="idcard-body">
+          <p class="eyebrow">Holder</p>
+          @if (fieldMap()['surname']; as surname) {
+            <h2 class="holder">
+              <span class="given">{{ fieldMap()['firstname'] || '—' }}</span>
+              <span class="surname">{{ surname }}</span>
+            </h2>
+          } @else {
+            <div class="skeleton holder-skeleton"></div>
+          }
+
+          <dl class="tiles">
+            @if (detailFields().length) {
+              @for (f of detailFields(); track f.endpoint) {
+                <div class="tile">
+                  <dt>{{ f.label }}</dt>
+                  <dd>{{ f.value || '—' }}</dd>
+                </div>
+              }
+            } @else {
+              @for (s of skeletons; track s) {
+                <div class="tile"><span class="skeleton tile-skeleton"></span></div>
+              }
+            }
+          </dl>
+        </div>
+
+        <div class="mrz-strip">
+          <span class="mrz-title">Machine readable zone</span>
+          <pre class="mrz">{{ p.mrz.line1 }}
+{{ p.mrz.line2 }}</pre>
+        </div>
+      </article>
+
+      <aside class="chip-row">
+        <div class="chip-card card">
+          <span class="chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+            </svg>
+          </span>
+          <div>
+            <p class="chip-name">DG1 · MRZ data</p>
+            <p class="chip-size" [class.off]="!p.dataGroup1.available">
+              {{ p.dataGroup1.available ? p.dataGroup1.lengthBytes + ' bytes' : 'Not available' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="chip-card card">
+          <span class="chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+            </svg>
+          </span>
+          <div>
+            <p class="chip-name">DG2 · Face image</p>
+            <p class="chip-size" [class.off]="!p.dataGroup2.available">
+              {{ p.dataGroup2.available ? p.dataGroup2.lengthBytes + ' bytes' : 'Not available' }}
+            </p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  }
+</main>

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "ykmBnP6XNvUaqQMwQvbWwf+umlyRVE2Krnn3SzeCRIE=",
+  "Source": "EPassportReader.Api",
+  "BasePath": "_content/EPassportReader.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

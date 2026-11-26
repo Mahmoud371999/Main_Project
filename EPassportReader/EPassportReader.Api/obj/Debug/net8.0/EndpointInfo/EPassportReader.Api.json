@@ -1,0 +1,564 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "E-Passport Reader API",
+    "description": "Backend for DESKO passport reader hardware integration: MRZ/OCR scanning and\ncontactless chip reading (MRZ -> PACE/BAC -> DG1 -> DG2).\n\n**Error codes** every endpoint may return in the `error.code` field:\n\n| Code | HTTP status | Meaning |\n|---|---|---|\n| `INVALID_MRZ` | 400 | The manually supplied MRZ lines are missing or not a valid TD3 MRZ |\n| `INVALID_READER_SETTINGS` | 400 | The selected COM port or contactless reader is not present on this machine |\n| `OCR_FAILED` | 422 | The MRZ scan failed or produced unusable data |\n| `READER_NOT_CONNECTED` | 503 | No contactless reader was found, or it could not be connected to |\n| `PASSPORT_NOT_DETECTED` | 404 | The reader is connected, but no chip responded (nothing was presented) |\n| `SMART_CARD_FAILED` | 500 | PACE or the internal chip-authentication session setup failed |\n| `READER_BUSY` | 409 | A passport read is already in progress |\n| `PHOTO_NOT_AVAILABLE` | 404 | No passport has been read yet, or its DG2 had no recognizable image |\n| `PASSPORT_DATA_NOT_AVAILABLE` | 404 | No passport has been read yet (MRZ field endpoints) |\n| `UNKNOWN_ERROR` | 500 | An unexpected, unclassified error |",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/passport/read": {
+      "post": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PassportReadResponseDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/read-manual": {
+      "post": {
+        "tags": [
+          "Passport"
+        ],
+        "parameters": [
+          {
+            "name": "MRZ1",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "MRZ2",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PassportReadResponseDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/photo": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/passport/firstname": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/surname": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/dateofbirth": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/sex": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/nationality": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/documentnumber": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/documenttype": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/validuntil": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/passport/issuer": {
+      "get": {
+        "tags": [
+          "Passport"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MrzFieldValueDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reader/status": {
+      "get": {
+        "tags": [
+          "Reader"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReaderStatusDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reader/devices": {
+      "get": {
+        "tags": [
+          "Reader"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReaderSettingsDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reader/settings": {
+      "put": {
+        "tags": [
+          "Reader"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReaderSettingsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReaderSettingsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReaderSettingsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReaderSettingsDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiErrorDto": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DataGroupDto": {
+        "required": [
+          "available",
+          "lengthBytes",
+          "raw"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "lengthBytes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "raw": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MrzDto": {
+        "required": [
+          "line1",
+          "line2"
+        ],
+        "type": "object",
+        "properties": {
+          "line1": {
+            "type": "string",
+            "nullable": true
+          },
+          "line2": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MrzFieldValueDto": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MrzFieldValueDtoApiResponse": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/MrzFieldValueDto"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PassportReadResponseDto": {
+        "required": [
+          "dataGroup1",
+          "dataGroup2",
+          "mrz"
+        ],
+        "type": "object",
+        "properties": {
+          "mrz": {
+            "$ref": "#/components/schemas/MrzDto"
+          },
+          "dataGroup1": {
+            "$ref": "#/components/schemas/DataGroupDto"
+          },
+          "dataGroup2": {
+            "$ref": "#/components/schemas/DataGroupDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PassportReadResponseDtoApiResponse": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PassportReadResponseDto"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReaderSelectionDto": {
+        "type": "object",
+        "properties": {
+          "comPort": {
+            "type": "string",
+            "nullable": true
+          },
+          "smartCardReaderName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReaderSettingsDto": {
+        "required": [
+          "comPorts",
+          "defaults",
+          "selected",
+          "smartCardReaders"
+        ],
+        "type": "object",
+        "properties": {
+          "comPorts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "smartCardReaders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "selected": {
+            "$ref": "#/components/schemas/ReaderSelectionDto"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/ReaderSelectionDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReaderSettingsDtoApiResponse": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReaderSettingsDto"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReaderStatusDto": {
+        "required": [
+          "state"
+        ],
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReaderStatusDtoApiResponse": {
+        "required": [
+          "success"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReaderStatusDto"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateReaderSettingsRequest": {
+        "type": "object",
+        "properties": {
+          "comPort": {
+            "type": "string",
+            "nullable": true
+          },
+          "smartCardReaderName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
